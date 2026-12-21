@@ -2051,7 +2051,7 @@ img {
     }
 
     .keunggulan-heading p {
-        font-size: 14px;
+        font-size: 13px;
         margin-bottom: 10px;
     }
 
@@ -2499,7 +2499,7 @@ img {
     }
 
     .dokumen-heading p {
-        font-size: 14px;
+        font-size: 13px;
         line-height: 1.8;
     }
 
@@ -2725,7 +2725,7 @@ img {
 .jlc-keunggulan-heading p {
     margin: 0;
     color: #526474;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.8;
 }
 
@@ -5588,7 +5588,7 @@ img {
     display: block;
     padding: 13px 0;
     color: #4B5563;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.6;
     text-decoration: none;
@@ -7272,7 +7272,7 @@ img {
     margin-bottom: 15px !important;
     color: #071B49 !important;
     font-family: 'Jakarta Sans', sans-serif !important;
-    font-size: 36px !important;
+    font-size: 32px !important;
     font-weight: 800 !important;
     line-height: 1.35 !important;
 }
@@ -7290,7 +7290,7 @@ img {
     margin: auto !important;
     color: #555E6B !important;
     font-family: 'Nunito', sans-serif !important;
-    font-size: 16px !important;
+    font-size: 14px !important;
     font-weight: 400 !important;
     line-height: 1.8 !important;
 }
@@ -7504,7 +7504,7 @@ img {
     }
 
     .gallery-heading p {
-        font-size: 14px !important;
+        font-size: 13px !important;
         line-height: 1.8 !important;
     }
 
