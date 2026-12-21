@@ -1683,6 +1683,112 @@
 </section>
 
 
+<section class="jlc-gallery-section">
+
+    <!-- BACKGROUND DECORATION -->
+    <div class="jlc-gallery-decoration jlc-gallery-decoration-one"></div>
+    <div class="jlc-gallery-decoration jlc-gallery-decoration-two"></div>
+
+    <div class="container-fluid px-lg-5">
+
+        <!-- HEADING -->
+        <div class="gallery-heading text-center">
+
+            <div class="gallery-eyebrow">
+                <span></span>
+                OUR GALLERY
+                <span></span>
+            </div>
+
+            <h2>
+                Dokumentasi
+            </h2>
+
+            <p>
+                Berbagai dokumentasi kegiatan, pertemuan,
+                dan perjalanan profesional Justicia Legal Counsel.
+            </p>
+
+        </div>
+
+        <!-- GALLERY SOURCE -->
+        <div id="gallerySource" hidden>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-1.jpeg" alt="Dokumentasi kegiatan 1">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-2.jpeg" alt="Dokumentasi kegiatan 2">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-3.jpeg" alt="Dokumentasi kegiatan 3">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-4.jpeg" alt="Dokumentasi kegiatan 4">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-5.jpeg" alt="Dokumentasi kegiatan 5">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-6.jpeg" alt="Dokumentasi kegiatan 6">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-7.jpeg" alt="Dokumentasi kegiatan 7">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-landscape-8.jpeg" alt="Dokumentasi kegiatan 8">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-1.jpeg" alt="Dokumentasi kegiatan 9">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-2.jpeg" alt="Dokumentasi kegiatan 10">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-3.jpeg" alt="Dokumentasi kegiatan 11">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-4.jpeg" alt="Dokumentasi kegiatan 12">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-5.jpeg" alt="Dokumentasi kegiatan 13">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-6.jpeg" alt="Dokumentasi kegiatan 14">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-7.jpeg" alt="Dokumentasi kegiatan 15">
+            </div>
+
+            <div class="gallery-item" data-category="lainnya">
+                <img src="public/public/images/gallery/galeri/galeri-8.jpeg" alt="Dokumentasi kegiatan 16">
+            </div>
+
+        </div>
+
+        <!-- GALLERY PAGES -->
+        <div id="galleryPages"></div>
+
+        <!-- PAGINATION -->
+        <div class="gallery-pagination" id="galleryPagination"></div>
+
+    </div>
+</section>
+
 
     
 <!-- CTA PENUTUP JLC -->
@@ -1876,6 +1982,526 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+</script>
+<!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        
+       
+
+(function () {
+
+    'use strict';
+
+    /* ========================================
+       GALLERY PAGINATION + AUTO SLIDE + SWIPE
+    ======================================== */
+
+    function initializeGallery() {
+
+        const source = document.getElementById('gallerySource');
+        const pagesContainer = document.getElementById('galleryPages');
+        const pagination = document.getElementById('galleryPagination');
+        const gallery = document.querySelector('.jlc-gallery-section');
+
+        if (!source || !pagesContainer || !pagination || !gallery) {
+            return;
+        }
+
+        const items = Array.from(
+            source.querySelectorAll('.gallery-item')
+        );
+
+        if (!items.length) return;
+
+        /* ========================================
+           SETTINGS
+        ======================================== */
+
+        let currentPage = 0;
+        let totalPages = 0;
+        let itemsPerPage = 8;
+
+        let autoSlide = null;
+        let isHovered = false;
+        let isAnimating = false;
+
+        const mobileQuery = window.matchMedia(
+            '(max-width: 767px)'
+        );
+
+        const autoSlideDelay = 4000;
+        const swipeThreshold = 50;
+
+
+        /* ========================================
+           SET INLINE STYLE WITH IMPORTANT
+        ======================================== */
+
+        function setStyle(element, property, value) {
+
+            element.style.setProperty(
+                property,
+                value,
+                'important'
+            );
+
+        }
+
+
+        /* ========================================
+           UPDATE PAGINATION DOTS
+        ======================================== */
+
+        function updateDots() {
+
+            const dots = pagination.querySelectorAll('.page-dot');
+
+            dots.forEach((dot, index) => {
+
+                dot.classList.toggle(
+                    'active',
+                    index === currentPage
+                );
+
+                dot.setAttribute(
+                    'aria-current',
+                    index === currentPage ? 'page' : 'false'
+                );
+
+            });
+
+        }
+
+
+        /* ========================================
+           SHOW PAGE WITH SLIDE ANIMATION
+        ======================================== */
+
+        function showPage(index, direction = 1) {
+
+            if (isAnimating || totalPages <= 1) return;
+
+            const pages = Array.from(
+                pagesContainer.querySelectorAll('.gallery-page')
+            );
+
+            const nextPage = (
+                index + totalPages
+            ) % totalPages;
+
+            if (nextPage === currentPage) return;
+
+            const current = pages[currentPage];
+            const next = pages[nextPage];
+
+            if (!current || !next) return;
+
+            isAnimating = true;
+
+            const step = direction >= 0 ? 1 : -1;
+
+
+            // PERSIAPKAN HALAMAN BERIKUTNYA
+
+            setStyle(next, 'display', 'block');
+
+            setStyle(next, 'transition', 'none');
+
+            setStyle(
+                next,
+                'transform',
+                `translateX(${step * 100}%)`
+            );
+
+
+            // PAKSA BROWSER MEMBACA POSISI AWAL
+
+            next.offsetWidth;
+
+
+            // JALANKAN ANIMASI SLIDE
+
+            setStyle(
+                current,
+                'transition',
+                'transform .65s ease'
+            );
+
+            setStyle(
+                next,
+                'transition',
+                'transform .65s ease'
+            );
+
+            setStyle(
+                current,
+                'transform',
+                `translateX(${-step * 100}%)`
+            );
+
+            setStyle(
+                next,
+                'transform',
+                'translateX(0)'
+            );
+
+
+            currentPage = nextPage;
+
+            updateDots();
+
+
+            // SELESAIKAN ANIMASI
+
+            setTimeout(() => {
+
+                pages.forEach((page, i) => {
+
+                    setStyle(
+                        page,
+                        'display',
+                        i === currentPage ? 'block' : 'none'
+                    );
+
+                    setStyle(
+                        page,
+                        'transform',
+                        'translateX(0)'
+                    );
+
+                    setStyle(
+                        page,
+                        'transition',
+                        'none'
+                    );
+
+                });
+
+                isAnimating = false;
+
+            }, 680);
+
+        }
+
+
+        /* ========================================
+           STOP AUTO SLIDE
+        ======================================== */
+
+        function stopAutoSlide() {
+
+            if (autoSlide !== null) {
+
+                clearInterval(autoSlide);
+
+                autoSlide = null;
+
+            }
+
+        }
+
+
+        /* ========================================
+           START AUTO SLIDE
+        ======================================== */
+
+        function startAutoSlide() {
+
+            stopAutoSlide();
+
+            if (isHovered || totalPages <= 1) return;
+
+            autoSlide = setInterval(() => {
+
+                showPage(currentPage + 1, 1);
+
+            }, autoSlideDelay);
+
+        }
+
+
+        /* ========================================
+           BUILD GALLERY
+        ======================================== */
+
+        function buildGallery() {
+
+            stopAutoSlide();
+
+            isAnimating = false;
+
+            itemsPerPage = mobileQuery.matches ? 6 : 8;
+
+            pagesContainer.innerHTML = '';
+
+            pagination.innerHTML = '';
+
+            totalPages = Math.ceil(
+                items.length / itemsPerPage
+            );
+
+            currentPage = 0;
+
+
+            // GENERATE SETIAP HALAMAN
+
+            for (let i = 0; i < totalPages; i++) {
+
+                const page = document.createElement('div');
+
+                page.className = 'gallery-page';
+
+
+                const grid = document.createElement('div');
+
+                grid.className = 'gallery-grid';
+
+
+                const start = i * itemsPerPage;
+
+                const end = start + itemsPerPage;
+
+
+                // MASUKKAN GAMBAR KE HALAMAN
+
+                items.slice(start, end).forEach((item) => {
+
+                    grid.appendChild(item);
+
+                });
+
+
+                page.appendChild(grid);
+
+                pagesContainer.appendChild(page);
+
+
+                // BUAT PAGINATION DOT
+
+                const dot = document.createElement('button');
+
+                dot.type = 'button';
+
+                dot.className = 'page-dot';
+
+                dot.setAttribute(
+                    'aria-label',
+                    'Halaman ' + (i + 1)
+                );
+
+
+                dot.addEventListener('click', () => {
+
+                    if (isAnimating) return;
+
+                    const direction =
+                        i > currentPage ? 1 : -1;
+
+                    showPage(i, direction);
+
+                    startAutoSlide();
+
+                });
+
+
+                pagination.appendChild(dot);
+
+            }
+
+
+            // ATUR TAMPILAN AWAL
+
+            const pages = pagesContainer.querySelectorAll(
+                '.gallery-page'
+            );
+
+            pages.forEach((page, index) => {
+
+                setStyle(
+                    page,
+                    'display',
+                    index === 0 ? 'block' : 'none'
+                );
+
+                setStyle(
+                    page,
+                    'transform',
+                    'translateX(0)'
+                );
+
+                setStyle(
+                    page,
+                    'transition',
+                    'none'
+                );
+
+            });
+
+
+            updateDots();
+
+            startAutoSlide();
+
+        }
+
+
+        /* ========================================
+           MOBILE TOUCH SWIPE
+        ======================================== */
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+
+        pagesContainer.addEventListener(
+            'touchstart',
+            function (e) {
+
+                if (!mobileQuery.matches) return;
+
+                touchStartX = e.changedTouches[0].screenX;
+
+                touchStartY = e.changedTouches[0].screenY;
+
+                stopAutoSlide();
+
+            },
+            { passive: true }
+        );
+
+
+        pagesContainer.addEventListener(
+            'touchend',
+            function (e) {
+
+                if (!mobileQuery.matches) return;
+
+                const touchEndX =
+                    e.changedTouches[0].screenX;
+
+                const touchEndY =
+                    e.changedTouches[0].screenY;
+
+                const diffX = touchStartX - touchEndX;
+
+                const diffY = touchStartY - touchEndY;
+
+
+                if (
+                    Math.abs(diffX) > swipeThreshold &&
+                    Math.abs(diffX) > Math.abs(diffY) &&
+                    !isAnimating
+                ) {
+
+                    if (diffX > 0) {
+
+                        // SWIPE KIRI: HALAMAN BERIKUTNYA
+
+                        showPage(currentPage + 1, 1);
+
+                    } else {
+
+                        // SWIPE KANAN: HALAMAN SEBELUMNYA
+
+                        showPage(currentPage - 1, -1);
+
+                    }
+
+                }
+
+                startAutoSlide();
+
+            },
+            { passive: true }
+        );
+
+
+        /* ========================================
+           TOUCH CANCEL
+        ======================================== */
+
+        pagesContainer.addEventListener(
+            'touchcancel',
+            function () {
+
+                startAutoSlide();
+
+            },
+            { passive: true }
+        );
+
+
+        /* ========================================
+           PAUSE ON HOVER
+        ======================================== */
+
+        gallery.addEventListener('mouseenter', () => {
+
+            isHovered = true;
+
+            stopAutoSlide();
+
+        });
+
+
+        gallery.addEventListener('mouseleave', () => {
+
+            isHovered = false;
+
+            startAutoSlide();
+
+        });
+
+
+        /* ========================================
+           RESPONSIVE GALLERY
+        ======================================== */
+
+        if (mobileQuery.addEventListener) {
+
+            mobileQuery.addEventListener(
+                'change',
+                buildGallery
+            );
+
+        } else {
+
+            mobileQuery.addListener(buildGallery);
+
+        }
+
+
+        /* ========================================
+           INITIALIZE GALLERY
+        ======================================== */
+
+        buildGallery();
+
+    }
+
+
+    /* ========================================
+       DOM READY
+    ======================================== */
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initializeGallery
+        );
+
+    } else {
+
+        initializeGallery();
+
+    }
+
+})();
+
+
+
 </script>
 
 </body>
