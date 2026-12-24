@@ -32,7 +32,7 @@ html {
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     color: var(--text);
     background: var(--background);
     font-size: 15px;
@@ -61,7 +61,7 @@ img {
     width: 100%;
     z-index: 9999;
     background: #ffffff;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     box-shadow: 0 3px 15px rgba(7, 27, 73, 0.08);
 }
 
@@ -106,7 +106,7 @@ img {
     align-items: center;
     gap: 7px;
     padding: 10px 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 14px;
     font-weight: 600;
     color: #071B49;
@@ -194,7 +194,7 @@ img {
 .jlc-dropdown-menu a {
     display: block;
     padding: 13px 20px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 13px;
     font-weight: 500;
     color: #071B49;
@@ -219,7 +219,7 @@ img {
     background: #F47700;
     color: #fff;
     border-radius: 11px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
@@ -2149,7 +2149,7 @@ img {
     overflow: hidden;
     padding: 85px 0;
     background: #F5F7FA;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
 }
 
 /* ========================================
@@ -2619,7 +2619,7 @@ img {
     isolation: isolate;
     padding: 85px 0 150px !important;
     background: #F5F7FA;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
 }
 
 /* =========================================
@@ -3799,7 +3799,7 @@ img {
     overflow: hidden;
     padding: 85px 0;
     background: #F5F7FA;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
 }
 
 /* CONTAINER */
@@ -5975,7 +5975,7 @@ img {
     padding: 20px 22px;
     background: #FFFFFF;
     color: #102544;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.6;
@@ -6614,7 +6614,7 @@ img {
         #102F60 100%
     ) !important;
     color: #FFFFFF !important;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
 }
 
 /* FOOTER DECORATION */
@@ -6675,7 +6675,7 @@ img {
 }
 
 .footer-desc {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 16px;
     line-height: 1.7;
     color: #DCE5F3 !important;
@@ -6694,7 +6694,7 @@ img {
     position: relative;
     display: inline-block;
     margin-bottom: 30px;
-    font-family: 'Poppins', serif;
+    font-family: 'Poppins', serif !important;
     font-size: 21px;
     font-weight: 600;
     color: #FFFFFF !important;
@@ -6731,7 +6731,7 @@ img {
     display: inline-flex;
     align-items: center;
     padding-left: 15px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 16px;
     line-height: 1.6;
     text-decoration: none;
@@ -6791,7 +6791,7 @@ img {
 }
 
 .footer-contact div {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 16px;
     color: #DCE5F3 !important;
     line-height: 1.7;
@@ -6812,7 +6812,7 @@ img {
 .copyright {
     margin: 0;
     color: #AEBED5 !important;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 10px;
     line-height: 1.8;
 }
