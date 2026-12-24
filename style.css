@@ -2979,7 +2979,7 @@ img {
     background: #F5F7FA !important;
     overflow: hidden !important;
     isolation: isolate !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Poppin', sans-serif !important;
 }
 
 /* BACKGROUND DECORATION */
@@ -6694,7 +6694,7 @@ img {
     position: relative;
     display: inline-block;
     margin-bottom: 30px;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Poppins', serif;
     font-size: 21px;
     font-weight: 600;
     color: #FFFFFF !important;
@@ -7258,7 +7258,7 @@ img {
     gap: 18px !important;
     margin-bottom: 20px !important;
     color: #F47700 !important;
-    font-family: 'Nunito', sans-serif !important;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     letter-spacing: 3px !important;
@@ -7271,7 +7271,7 @@ img {
 .gallery-heading h2 {
     margin-bottom: 15px !important;
     color: #071B49 !important;
-    font-family: 'Jakarta Sans', sans-serif !important;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 32px !important;
     font-weight: 800 !important;
     line-height: 1.35 !important;
@@ -7289,7 +7289,7 @@ img {
     max-width: 690px !important;
     margin: auto !important;
     color: #555E6B !important;
-    font-family: 'Nunito', sans-serif !important;
+    font-family: 'Poppins', sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
     line-height: 1.8 !important;
